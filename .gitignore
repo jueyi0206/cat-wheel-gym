@@ -1,0 +1,11 @@
+# 原圖、工具、配樂原檔、本機設定不上傳（repo 是公開的，照擼貓拆彈）
+art/
+tools/
+dev/
+audio/src/
+audio/試聽_*
+.claude/
+__pycache__/
+*.pyc
+Thumbs.db
+.DS_Store

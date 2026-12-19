@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>逗貓棒健身教練：滾輪健身房｜日日暖暖中途貓窩</title>
+<meta name="description" content="拿逗貓棒帶貓窩的真貓跑滾輪：自律組要拉住、躺平組要哄著跑，速度保持在綠區才燃脂。一局 20 秒。">
+<!-- 分享預覽（FB、LINE）：og:image 一定要完整網址。網址 2026-12-19 定案，之後不換（PLAYBOOK 第五節） -->
+<meta property="og:url" content="https://jueyi0206.github.io/cat-wheel-gym/">
+<meta property="og:image" content="https://jueyi0206.github.io/cat-wheel-gym/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:title" content="逗貓棒健身教練：滾輪健身房｜日日暖暖中途貓窩">
+<meta property="og:description" content="拿逗貓棒帶貓窩的真貓跑滾輪，速度保持在綠區才燃脂！你家的貓是自律組還是躺平組？">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>">
+<style>
+/* ===== 滾輪健身房（存檔代號 wheel）=====
+   版面：舞台裡一個 3:4 的場景框（PLAYBOOK 6-7），東西照場景框的 % 擺；介面（按鈕、結算、圖鑑）用 HTML 疊在上面。 */
+:root{--bg:#fff6ea;--ink:#4a3426;--o:#e2703a;--o-dk:#b8541f;--ok:#3f9f5f;--bad:#e05a4f;--line:#ecd8c0;--card:#fffaf3}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:#f3e3cf;color:var(--ink);font-family:system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;touch-action:manipulation;overscroll-behavior:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.app{position:fixed;inset:0;display:flex;justify-content:center;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.screen{position:relative;width:min(100vw,560px);height:100%;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+.screen[hidden]{display:none}
+.mute{position:absolute;right:10px;top:10px;z-index:30;width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:#fff;font-size:18px}
+
+/* ----- 開始畫面 ----- */
+.title{flex:1;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:12px;padding:56px 18px 18px;text-align:center}
+.title .kicker{font-weight:900;color:var(--o-dk);font-size:15px}
+.title h1{margin:0;font-size:40px;font-weight:900;letter-spacing:2px}
+.title .hero{position:relative;width:150px;height:150px;flex:none}
+.hero-wheel{position:absolute;inset:0;width:100%;height:100%}
+.hero img{position:absolute;left:8%;bottom:-2%;width:84%;display:none}
+.hero img.on{display:block}
+.mine{font-size:14px;font-weight:800;color:#8a6f58}
+.gbadge{display:inline-block;margin:0 auto;padding:5px 12px;border-radius:999px;background:#3b2414;color:#ffd27a;font-size:14px;font-weight:900}
+.mc-count{margin:-2px 0 2px;text-align:center;font-size:13px;font-weight:800;color:#8a6f58}
+.bump{animation:hit .35s}
+.rules{margin:0;padding:12px 14px 12px 34px;text-align:left;border:2px dashed var(--line);border-radius:16px;background:#fff;font-size:15px;line-height:1.7}
+.rules b{color:var(--o-dk)}
+.btn{display:block;width:100%;padding:15px;border:0;border-radius:18px;background:var(--o);color:#fff;font-size:22px;font-weight:900;box-shadow:0 5px 0 var(--o-dk)}
+.btn:active{translate:0 3px;box-shadow:0 2px 0 var(--o-dk)}
+.btn.sub{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 var(--line);font-size:17px;padding:11px}
+.note{font-size:12px;color:#9b8572}
+.cw-links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;font-size:13px;font-weight:800}
+.cw-links a{color:var(--ink);text-decoration:none}
+
+/* ----- 遊戲畫面 ----- */
+.hud{padding:10px 12px 6px;display:flex;flex-direction:column;gap:6px}
+.hud .row{display:flex;justify-content:space-between;align-items:center;font-weight:900;padding-right:44px}
+.chip{white-space:nowrap;padding:4px 10px;border-radius:999px;background:#fff;border:2px solid var(--line);font-size:14px}
+.time{height:8px;border-radius:99px;background:#efe0cc;overflow:hidden}
+.time i{display:block;height:100%;width:100%;background:#c9a27e;transform-origin:left}
+.meter{position:relative;height:26px;border-radius:13px;background:#efe0cc;overflow:hidden;border:2px solid #fff}
+.meter .zone,.meter .red{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#fff;letter-spacing:1px;white-space:nowrap;overflow:hidden}
+.meter .zone{background:#7fcb94}
+.meter .red{right:0;background:#f0a097}
+.meter .needle{position:absolute;top:-2px;bottom:-2px;width:6px;margin-left:-3px;border-radius:3px;background:var(--ink)}
+.meter .heat{position:absolute;left:0;bottom:0;height:4px;background:var(--bad)}
+.stats{display:flex;justify-content:space-between;font-size:14px;font-weight:800}
+.stats b{font-size:18px}
+.status{min-height:20px;font-size:13px;font-weight:800;color:#8a6f58;text-align:center}
+
+/* 舞台：牆和地板鋪滿整個舞台（手機比較長時上面多出來的是牆，不會空一塊）；場景框貼齊舞台底部 */
+.stage{position:relative;flex:1;container-type:size;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden;background:radial-gradient(circle at 12px 12px,#f3e2cc 2.5px,#0000 3px) 0 0/28px 28px,var(--bg)}
+.stage::before{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(min(133.333cqw,100cqh) * .16);background:repeating-linear-gradient(90deg,#e9cfae 0 46px,#e2c4a0 46px 92px);border-top:3px solid #d6b38b}
+.scene{position:absolute;left:50%;bottom:0;translate:-50% 0;width:min(100cqw,75cqh);aspect-ratio:3/4}
+.poster{position:absolute;left:4%;top:17%;width:19%;padding:1.2cqmin .8cqmin;rotate:-4deg;background:#fff;border:.6cqmin solid #e6cfb3;border-radius:1.2cqmin;text-align:center;font-size:2.6cqmin;font-weight:900;line-height:1.35;color:var(--ok)}
+.poster b{display:block;color:var(--o-dk)}
+.window{position:absolute;right:5%;top:16%;width:17%;aspect-ratio:1;border:1cqmin solid #e6cfb3;border-radius:1.5cqmin;background:linear-gradient(#cfe8f6,#eef7fc)}
+.window i{position:absolute;left:50%;top:0;bottom:0;width:1cqmin;margin-left:-.5cqmin;background:#e6cfb3}
+.window::after{content:"";position:absolute;left:0;right:0;top:50%;height:1cqmin;margin-top:-.5cqmin;background:#e6cfb3}
+.plant{position:absolute;right:2%;bottom:13%;font-size:10cqmin;line-height:1}
+.bowl{position:absolute;right:17%;bottom:12.5%;font-size:5.5cqmin;line-height:1}
+.wall-tip{position:absolute;left:50%;top:1.5%;translate:-50% 0;font-size:3.2cqmin;font-weight:900;color:#c0a283;white-space:nowrap}
+/* 滾輪：圓圈＋輻條，每格用 transform 轉 */
+.wheel{position:absolute;left:18%;width:64%;bottom:13%;aspect-ratio:1}
+.wheel .rim{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.wheel .ghost{opacity:0}
+.wheel .wstand{position:absolute;inset:0;width:100%;height:100%;overflow:visible}   /* 木頭支架：不跟著轉 */
+.speedlines{position:absolute;left:4%;width:22%;bottom:22%;height:28%;opacity:0;background:repeating-linear-gradient(0deg,#0000 0 14%,#c9a27e 14% 17%);transition:opacity .15s}
+/* 貓：照花色的動作圖（img/run/<花色>_1～6.webp，整格 280×280、貓在格子裡的位置固定） */
+.cat{position:absolute;left:50%;bottom:10.5%;width:46%;aspect-ratio:1;translate:-50% 0;transform-origin:50% 80%}
+.cat img{position:absolute;inset:0;width:100%;height:100%;display:none}
+.cat img.on{display:block}
+.cat .fx{position:absolute;left:60%;top:22%;font-size:6cqmin;opacity:0;transition:opacity .2s}
+/* 加速／減速提示尺：貓頭的位置是分界，逗貓棒在右邊＝加速 */
+.ruler{position:absolute;left:3%;right:3%;top:8%;height:5.2%;display:flex;border-radius:99px;overflow:hidden;font-size:3.2cqmin;font-weight:900;color:#fff;pointer-events:none}
+.ruler span{display:flex;align-items:center;justify-content:center}
+.ruler .slow{background:#7aa6c9;flex:0 0 calc((var(--split,.56) - .03) / .94 * 100%)}
+.ruler .fast{background:#e2703a;flex:1}
+.demo-cap{position:absolute;left:50%;top:16%;translate:-50% 0;padding:1.2cqmin 3cqmin;border-radius:3cqmin;background:#4a3426;color:#fff;font-size:4.2cqmin;font-weight:900;white-space:nowrap;pointer-events:none}
+.demo-cap small{display:block;font-size:3cqmin;font-weight:700;opacity:.85;text-align:center}
+/* 逗貓棒：從上面垂下來，羽毛跟著手指左右 */
+.lure{position:absolute;top:0;left:70%;width:0;height:52%;pointer-events:none}
+.lure .stick{position:absolute;left:-.4cqmin;top:-100cqh;width:.8cqmin;height:calc(100% + 100cqh);background:#a47c55;border-radius:1cqmin;transform-origin:50% 0}
+.lure .toy{position:absolute;left:0;top:100%;translate:-50% -30%;font-size:9cqmin;transform-origin:50% 0}
+.coach{position:absolute;left:1%;bottom:2%;width:24%}
+.coach img{width:100%;filter:drop-shadow(0 1cqmin 1cqmin rgba(70,45,25,.25))}
+.coach .watch{display:none;font-size:12cqmin;line-height:1.2;text-align:center}
+.coach.self img{display:none}
+.coach.self .watch{display:block}
+/* 燃脂特效：在綠區時從貓身上冒出 🔥💦 */
+.fxl{position:absolute;inset:0;pointer-events:none}
+.puff{position:absolute;font-size:4.6cqmin;animation:puff .9s ease-out forwards}
+@keyframes puff{from{opacity:1;translate:0 0;scale:.7}to{opacity:0;translate:var(--dx) -9cqmin;scale:1.15}}
+.coach .who{position:absolute;left:0;bottom:-1%;padding:.3cqmin 1.6cqmin;border-radius:99px;background:var(--ink);color:#fff;font-size:2.8cqmin;font-weight:900;white-space:nowrap}
+.bubble{position:absolute;left:3%;bottom:20%;max-width:46%;padding:1.6cqmin 2.4cqmin;border-radius:3cqmin;background:#fff;border:.6cqmin solid var(--ink);font-size:3.6cqmin;font-weight:900;line-height:1.3}
+.bubble::after{content:"";position:absolute;left:18%;bottom:-2.4cqmin;border:1.4cqmin solid transparent;border-top-color:var(--ink)}
+.drag-hint{position:absolute;left:50%;top:60%;translate:-50% 0;padding:1.4cqmin 3cqmin;border-radius:99px;background:#4a3426cc;color:#fff;font-size:3.8cqmin;font-weight:900;white-space:nowrap;pointer-events:none;animation:hint 1.2s ease-in-out infinite}
+@keyframes hint{50%{translate:-50% -1.5cqmin}}
+.banner{position:absolute;left:50%;top:38%;translate:-50% -50%;padding:2cqmin 4cqmin;border-radius:3cqmin;background:#fff;border:.8cqmin solid var(--ink);font-size:7cqmin;font-weight:900;white-space:nowrap;opacity:0;scale:.6;transition:opacity .2s,scale .2s;pointer-events:none}
+.banner.on{opacity:1;scale:1}
+.can-row{padding:8px 12px 12px}
+.can-btn{display:flex;align-items:center;justify-content:center;gap:8px}
+.can-btn:disabled{background:#cdb9a6;box-shadow:0 5px 0 #b29c88}
+
+/* ----- 結算、圖鑑（彈窗） ----- */
+.modal{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:14px;background:#3a2a1f99}
+.modal[hidden]{display:none}
+.sheet{width:min(100%,500px);max-height:100%;overflow:auto;border-radius:22px;background:var(--card);padding:16px;display:flex;flex-direction:column;gap:10px}
+.res-top{display:flex;gap:12px;align-items:center}
+.res-top .ph{position:relative;width:38%;aspect-ratio:1;flex:none;border-radius:16px;background:#f6ebde}
+.res-top .ph img{position:absolute;left:6%;top:6%;width:88%;height:88%;object-fit:contain}
+.stamp{position:absolute;right:-4px;bottom:6px;padding:3px 8px;rotate:-8deg;border:3px solid var(--bad);border-radius:8px;background:#fffffff0;color:var(--bad);font-size:13px;font-weight:900;white-space:nowrap}
+.grade{font-size:54px;font-weight:900;line-height:1;color:var(--o)}
+.group{display:inline-block;margin-top:4px;padding:3px 10px;border-radius:99px;background:#e4f5ea;color:var(--ok);font-weight:900;font-size:15px}
+.group.lazy{background:#efe6ff;color:#7a5cc0}
+.res-num{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.res-num div{padding:8px;border-radius:12px;background:#fff;border:2px solid var(--line);text-align:center;font-size:13px;font-weight:800}
+.res-num b{display:block;font-size:20px}
+.res-num .rec{display:block;color:var(--bad);font-size:12px}
+.ending{padding:10px 12px;border-radius:14px;background:#fff;border:2px solid var(--line)}
+.ending h3{margin:0 0 4px;font-size:18px}
+.ending p{margin:0;font-size:14px;line-height:1.6}
+.new{display:inline-block;margin-left:6px;padding:2px 9px;border:0;border-radius:99px;background:var(--bad);color:#fff;font-size:12px;font-weight:900;vertical-align:3px}
+.vote{font-size:14px;font-weight:800;text-align:center;line-height:1.6}
+.adopt{text-align:center;font-weight:900}
+.adopt a{color:var(--o-dk)}
+.btn-row{display:flex;gap:8px}
+.btn-row .btn{font-size:17px;padding:12px}
+.dex{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dex div{padding:10px;border-radius:12px;background:#fff;border:2px solid var(--line);font-size:13px;line-height:1.5}
+.dex b{display:block;font-size:15px}
+.dex .lock{color:#a8957f;background:#f7efe5}
+.dex .hit{outline:3px solid var(--o);animation:hit 1s ease-in-out 2}
+@keyframes hit{50%{scale:1.05}}
+.tabs{display:flex;gap:6px}
+.tabs button{flex:1;padding:8px;border:2px solid var(--line);border-radius:12px;background:#fff;font-weight:900;font-size:15px}
+.tabs button[aria-selected=true]{background:var(--o);border-color:var(--o);color:#fff}
+.dex.cats{grid-template-columns:repeat(3,1fr)}
+.dex.cats div{position:relative;padding:6px;text-align:center;font-size:12px}
+.dex.cats img{display:block;width:100%;aspect-ratio:1;object-fit:contain}
+.dex.cats .lock img{filter:brightness(0);opacity:.18}
+.dex.cats .tag{position:absolute;left:2px;top:2px;padding:0 5px;border-radius:6px;background:var(--bad);color:#fff;font-size:10px;font-weight:900}
+.card-img{width:100%;border-radius:14px;border:2px solid var(--line)}
+a.btn{text-align:center;text-decoration:none}
+.head{display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:900}
+.x{width:36px;height:36px;border-radius:50%;border:0;background:#f0e2d0;font-size:18px}
+@media (prefers-reduced-motion:reduce){.drag-hint,.dex .hit{animation:none}.puff{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <button class="mute" type="button" id="muteBtn" aria-label="靜音">🔊</button>
+
+  <!-- 開始畫面 -->
+  <section class="screen" id="titleScreen">
+    <div class="title">
+      <div class="kicker">日日暖暖中途貓窩・滾輪健身房</div>
+      <h1>逗貓棒健身教練</h1>
+      <div class="hero" aria-hidden="true">
+        <svg class="hero-wheel" id="heroWheel" viewBox="-50 -50 100 100"><use href="#wheelImg"/></svg>
+        <img id="heroA" alt=""><img id="heroB" alt="">
+      </div>
+      <ol class="rules">
+        <li>在貓<b>前面左右晃</b>逗貓棒，牠會追著<b>加速</b>；到貓<b>後面左右晃</b>，牠會回頭<b>減速</b></li>
+        <li>手停住不晃，貓就不理你，照自己的狀態跑（躺平組會停下來、自律組會越跑越快）</li>
+        <li>跑速保持在<b style="color:var(--ok)">綠區</b>才會燃脂，一局 20 秒</li>
+        <li>太快會<b style="color:var(--bad)">甩出滾輪</b>；太慢會躺平，用力晃逗貓棒叫醒牠</li>
+        <li>🥫 罐頭每局一次：吃了 3 秒內<b style="color:var(--ok)">穩穩待在綠區</b>，不會甩出去，躺平也會馬上起來</li>
+      </ol>
+      <div style="text-align:center"><span class="gbadge" id="gBadge" hidden>🏃 全網已經健身 <b id="gCount">0</b> 次</span></div>
+      <button class="btn" type="button" id="startBtn">開始健身</button>
+      <div class="mine" id="mine" hidden></div>
+      <button class="btn sub" type="button" id="dexBtn">🏆 健身結局・學員圖鑑</button>
+      <div class="note">※ 這只是遊戲，貓咪在遊戲裡的「今天狀態」不代表牠們真實的個性。</div>
+      <nav class="cw-links" aria-label="日日暖暖中途貓窩">
+        <a href="https://catwarmhouse.org/" target="_blank" rel="noopener">🏠 貓窩官網</a>
+        <a href="https://catwarmhouse.org/games.html" target="_blank" rel="noopener">🎮 更多貓窩小遊戲</a>
+        <a href="https://www.instagram.com/maowo_ayi/" target="_blank" rel="noopener">📷 開發志工 IG</a>
+        <a href="https://www.threads.com/@maowo_ayi" target="_blank" rel="noopener">🧵 開發志工 Threads</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- 遊戲畫面 -->
+  <section class="screen" id="playScreen" hidden>
+    <div class="hud">
+      <div class="row"><span class="chip" id="catChip">學員：？</span><span class="chip" id="typeChip">今天狀態：？</span></div>
+      <div class="time"><i id="timeBar"></i></div>
+      <div class="meter" aria-label="跑速"><span class="zone" id="zone">燃脂綠區</span><span class="red" id="red">太快</span><span class="needle" id="needle"></span><span class="heat" id="heat"></span></div>
+      <div class="stats"><span>跑速 <b id="spd">0</b> km/h</span><span>燃脂 <b id="fat">0.0</b> 秒</span><span>距離 <b id="dist">0</b> m</span></div>
+      <div class="status" id="status"></div>
+    </div>
+    <div class="stage" id="stage">
+      <div class="scene" id="scene">
+        <div class="wall-tip">日日暖暖滾輪健身房</div>
+        <div class="poster" aria-hidden="true"><b>今日目標</b>綠區<br>燃脂 💪</div>
+        <div class="window" aria-hidden="true"><i></i></div>
+        <div class="plant" aria-hidden="true">🪴</div>
+        <div class="bowl" aria-hidden="true">🥣</div>
+        <div class="speedlines" id="lines"></div>
+        <div class="wheel" id="wheel"><svg class="wstand" viewBox="-50 -50 100 100" aria-hidden="true"><path d="M -4 0 L -30 53 M 4 0 L 30 53" fill="none" stroke="#6b4a2f" stroke-width="7.4" stroke-linecap="round"/><path d="M -4 0 L -30 53 M 4 0 L 30 53" fill="none" stroke="#e8c48c" stroke-width="4.6" stroke-linecap="round"/><rect x="-40" y="51" width="80" height="5" rx="2.5" fill="#e8c48c" stroke="#6b4a2f" stroke-width="1.3"/></svg><svg class="rim" id="rim" viewBox="-50 -50 100 100"><use href="#wheelImg"/><g class="ghost" id="ghost" transform="rotate(30)"><use href="#wheelImg"/></g></svg></div>
+        <div class="ruler" id="ruler"><span class="slow" id="rSlow">◀ 在這裡晃＝減速</span><span class="fast" id="rFast">在這裡晃＝加速 ▶</span></div>
+        <div class="cat" id="cat"></div>
+        <div class="lure" id="lure"><div class="stick" id="stick"></div><div class="toy" id="toy">🪶</div></div>
+        <div class="fxl" id="fxl"></div>
+        <div class="coach" id="coach"><img id="coachImg" src="img/cats/shasha.webp?v=1219b" alt="教練莎莎"><span class="watch">⏱️</span><span class="who" id="coachWho">教練・莎莎</span></div>
+        <div class="bubble" id="bubble">準備好了嗎？</div>
+        <div class="drag-hint" id="hint">👆 按住左右晃逗貓棒</div>
+        <div class="demo-cap" id="demoCap" hidden></div>
+        <div class="banner" id="banner"></div>
+      </div>
+    </div>
+    <div class="can-row"><button class="btn can-btn" type="button" id="canBtn">🥫 開罐頭（剩 1 次）</button></div>
+  </section>
+
+  <!-- 結算 -->
+  <div class="modal" id="resModal" hidden>
+    <div class="sheet" id="resSheet">
+      <div class="res-top">
+        <div class="ph"><img id="resImg" alt=""><span class="stamp" id="resStamp" hidden>找到家了 🎉</span></div>
+        <div><div class="grade" id="resGrade">S</div><div id="resName" style="font-weight:900;font-size:18px"></div><span class="group" id="resGroup"></span></div>
+      </div>
+      <div class="res-num"><div>燃脂時間<b id="resFat"></b></div><div>跑了<b id="resDist"></b></div><div>最佳紀錄<b id="resBest"></b></div></div>
+      <div class="mc-count">🏋️ 這是你的第 <b id="rMine">1</b> 次健身<span id="rGlobal" hidden>・全網累計 <b id="rGlobalN">0</b> 次</span></div>
+      <div class="ending"><h3 id="endName"></h3><p id="endText"></p></div>
+      <div class="vote">你家的貓（還是你自己？）是哪一組？<br>1 自律跑步組｜2 躺平耍廢組</div>
+      <div class="adopt" id="adopt"></div>
+      <div class="btn-row"><button class="btn" type="button" id="againBtn">換一隻再練</button><button class="btn sub" type="button" id="sameBtn">🔁 同一隻再練</button></div>
+      <div class="btn-row"><button class="btn sub" type="button" id="shareBtn">📸 戰報圖</button><button class="btn sub" type="button" id="dexBtn2">🏆 圖鑑</button></div>
+      <nav class="cw-links" aria-label="日日暖暖中途貓窩">
+        <a href="https://catwarmhouse.org/" target="_blank" rel="noopener">🏠 貓窩官網</a>
+        <a href="https://catwarmhouse.org/games.html" target="_blank" rel="noopener">🎮 更多貓窩小遊戲</a>
+        <a href="https://www.threads.com/@maowo_ayi" target="_blank" rel="noopener">🧵 開發志工 Threads</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- 結局圖鑑 -->
+  <div class="modal" id="dexModal" hidden>
+    <div class="sheet">
+      <div class="head"><span>🏆 圖鑑</span><button class="x" type="button" id="dexClose" aria-label="關閉">✕</button></div>
+      <div class="tabs" role="tablist"><button type="button" role="tab" id="tabEnd"></button><button type="button" role="tab" id="tabCat"></button></div>
+      <div class="dex" id="dexList"></div>
+    </div>
+  </div>
+
+  <!-- 戰報圖 -->
+  <div class="modal" id="cardModal" hidden>
+    <div class="sheet">
+      <div class="head"><span>📸 戰報圖</span><button class="x" type="button" id="cardClose" aria-label="關閉">✕</button></div>
+      <img class="card-img" id="cardImg" alt="這一局的戰報圖">
+      <div class="note" style="text-align:center">手機可以長按圖片存下來，貼到 IG、Threads 限動</div>
+      <div class="btn-row"><button class="btn" type="button" id="cardShare">分享</button><a class="btn sub" id="cardSave" download="滾輪健身房戰報.png">下載圖片</a></div>
+      <button class="btn sub" type="button" id="copyBtn">複製戰績文字</button>
+    </div>
+  </div>
+</div>
+
+<!-- 滾輪的圖：開始畫面和遊戲裡共用（輻條很清楚＋框上一個腳印徽章，轉起來才看得出來） -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- 2026-12-19 照 Gemini 畫的滾輪設計（art/提示詞.md）改用程式畫：淺藍粗框、咖啡描邊、奶油刻痕、6 根木頭輻條、木紋輪軸、橘色腳印徽章 -->
+    <g id="wheelSpokes"><g transform="rotate(0)"><rect x="-2.3" y="-37.5" width="4.6" height="30" rx="2.3" fill="#f3d6a4" stroke="#6b4a2f" stroke-width="1.1"/><line x1="-.6" y1="-34" x2="-.6" y2="-11" stroke="#d9b47c" stroke-width=".8" stroke-linecap="round"/><circle cy="-36.6" r="2.4" fill="#a9d2e6" stroke="#6b4a2f" stroke-width=".9"/></g><g transform="rotate(60)"><rect x="-2.3" y="-37.5" width="4.6" height="30" rx="2.3" fill="#f3d6a4" stroke="#6b4a2f" stroke-width="1.1"/><line x1="-.6" y1="-34" x2="-.6" y2="-11" stroke="#d9b47c" stroke-width=".8" stroke-linecap="round"/><circle cy="-36.6" r="2.4" fill="#a9d2e6" stroke="#6b4a2f" stroke-width=".9"/></g><g transform="rotate(120)"><rect x="-2.3" y="-37.5" width="4.6" height="30" rx="2.3" fill="#f3d6a4" stroke="#6b4a2f" stroke-width="1.1"/><line x1="-.6" y1="-34" x2="-.6" y2="-11" stroke="#d9b47c" stroke-width=".8" stroke-linecap="round"/><circle cy="-36.6" r="2.4" fill="#a9d2e6" stroke="#6b4a2f" stroke-width=".9"/></g><g transform="rotate(180)"><rect x="-2.3" y="-37.5" width="4.6" height="30" rx="2.3" fill="#f3d6a4" stroke="#6b4a2f" stroke-width="1.1"/><line x1="-.6" y1="-34" x2="-.6" y2="-11" stroke="#d9b47c" stroke-width=".8" stroke-linecap="round"/><circle cy="-36.6" r="2.4" fill="#a9d2e6" stroke="#6b4a2f" stroke-width=".9"/></g><g transform="rotate(240)"><rect x="-2.3" y="-37.5" width="4.6" height="30" rx="2.3" fill="#f3d6a4" stroke="#6b4a2f" stroke-width="1.1"/><line x1="-.6" y1="-34" x2="-.6" y2="-11" stroke="#d9b47c" stroke-width=".8" stroke-linecap="round"/><circle cy="-36.6" r="2.4" fill="#a9d2e6" stroke="#6b4a2f" stroke-width=".9"/></g><g transform="rotate(300)"><rect x="-2.3" y="-37.5" width="4.6" height="30" rx="2.3" fill="#f3d6a4" stroke="#6b4a2f" stroke-width="1.1"/><line x1="-.6" y1="-34" x2="-.6" y2="-11" stroke="#d9b47c" stroke-width=".8" stroke-linecap="round"/><circle cy="-36.6" r="2.4" fill="#a9d2e6" stroke="#6b4a2f" stroke-width=".9"/></g></g>
+    <!-- 遊戲用的是 Gemini 畫的圖（tools/做滾輪圖.py → img/wheel.webp）。外框半徑＝圖寬一半的 0.9461，所以半邊 48÷0.9461＝50.73
+         想換回下面程式畫的版本：把 rim、heroWheel、ghost 裡的 #wheelImg 改回 #wheelArt（ghost 改回 #wheelSpokes） -->
+    <image id="wheelImg" href="img/wheel.webp?v=1219c" x="-50.73" y="-50.73" width="101.46" height="101.46"/>
+    <g id="wheelArt">
+      <circle r="45" fill="#ffffff55"/>
+      <circle r="41.5" fill="none" stroke="#8fbfd6" stroke-width="7"/>
+      <rect x="-1.1" y="-41.6" width="2.2" height="4.2" rx="1.1" fill="#fff6e4" stroke="#6b4a2f" stroke-width=".5" transform="rotate(0)"/><rect x="-1.1" y="-41.6" width="2.2" height="4.2" rx="1.1" fill="#fff6e4" stroke="#6b4a2f" stroke-width=".5" transform="rotate(15)"/><rect x="-1.1" y="-41.6" width="2.2" height="4.2" rx="1.1" fill="#fff6e4" stroke="#6b4a2f" stroke-width=".5" transform="rotate(30)"/><rect x="-1.1" y="-41.6" width="2.2" height="4.2" rx="1.1" fill="#fff6e4" stroke="#6b4a2f" stroke-width=".5" transform="rotate(45)"/><rect x="-1.1" y="-41.6" width="2.2" height="4.2" rx="1.1" fill="#fff6e4" stroke="#6b4a2f" stroke-width=".5" transform="rotate(60)"/><rect x="-1.1" y="-41.6" width="2.2" height="4.2" rx="1.1" fill="#fff6e4" stroke="#6b4a2f" stroke-width=".5" transform="rotate(75)"/><rect x="-1.1" y="-41.6" width="2.2" height="4.2" rx="1.1" fill="#fff6e4" stroke="#6b4a2f" stroke-width=".5" transform="rotate(90)"/><rect x="-1.1" y="-41.6" width="2.2" height="4.2" rx="1.1" fill="#fff6e4" stroke="#6b4a2f" stroke-width=".5" transform="rotate(105)"/><rect x="-1.1" y="-41.6" width="2.2" height="4.2" rx="1.1" fill="#fff6e4" stroke="#6b4a2f" stroke-width=".5" transform="rotate(120)"/><rect x="-1.1" y="-41.6" width="2.2" height="4.2" rx="1.1" fill="#fff6e4" stroke="#6b4a2f" stroke-width=".5" transform="rotate(135)"/><rect x="-1.1" y="-41.6" width="2.2" height="4.2" rx="1.1" fill="#fff6e4" stroke="#6b4a2f" stroke-width=".5" transform="rotate(150)"/><rect x="-1.1" y="-41.6" width="2.2" height="4.2" rx="1.1" fill="#fff6e4" stroke="#6b4a2f" stroke-width=".5" transform="rotate(165)"/><rect x="-1.1" y="-41.6" width="2.2" height="4.2" rx="1.1" fill="#fff6e4" stroke="#6b4a2f" stroke-width=".5" transform="rotate(180)"/><rect x="-1.1" y="-41.6" width="2.2" height="4.2" rx="1.1" fill="#fff6e4" stroke="#6b4a2f" stroke-width=".5" transform="rotate(195)"/><rect x="-1.1" y="-41.6" width="2.2" height="4.2" rx="1.1" fill="#fff6e4" stroke="#6b4a2f" stroke-width=".5" transform="rotate(210)"/><rect x="-1.1" y="-41.6" width="2.2" height="4.2" rx="1.1" fill="#fff6e4" stroke="#6b4a2f" stroke-width=".5" transform="rotate(225)"/><rect x="-1.1" y="-41.6" width="2.2" height="4.2" rx="1.1" fill="#fff6e4" stroke="#6b4a2f" stroke-width=".5" transform="rotate(240)"/><rect x="-1.1" y="-41.6" width="2.2" height="4.2" rx="1.1" fill="#fff6e4" stroke="#6b4a2f" stroke-width=".5" transform="rotate(255)"/><rect x="-1.1" y="-41.6" width="2.2" height="4.2" rx="1.1" fill="#fff6e4" stroke="#6b4a2f" stroke-width=".5" transform="rotate(270)"/><rect x="-1.1" y="-41.6" width="2.2" height="4.2" rx="1.1" fill="#fff6e4" stroke="#6b4a2f" stroke-width=".5" transform="rotate(285)"/><rect x="-1.1" y="-41.6" width="2.2" height="4.2" rx="1.1" fill="#fff6e4" stroke="#6b4a2f" stroke-width=".5" transform="rotate(300)"/><rect x="-1.1" y="-41.6" width="2.2" height="4.2" rx="1.1" fill="#fff6e4" stroke="#6b4a2f" stroke-width=".5" transform="rotate(315)"/><rect x="-1.1" y="-41.6" width="2.2" height="4.2" rx="1.1" fill="#fff6e4" stroke="#6b4a2f" stroke-width=".5" transform="rotate(330)"/><rect x="-1.1" y="-41.6" width="2.2" height="4.2" rx="1.1" fill="#fff6e4" stroke="#6b4a2f" stroke-width=".5" transform="rotate(345)"/>
+      <circle r="45.5" fill="none" stroke="#b9dcec" stroke-width="5"/>
+      <path d="M -38 -24 A 45 45 0 0 1 -10 -44.4" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.8" stroke-linecap="round"/>
+      <circle r="48" fill="none" stroke="#6b4a2f" stroke-width="1.6"/>
+      <circle r="43" fill="none" stroke="#6b4a2f" stroke-width="1"/>
+      <circle r="37.9" fill="none" stroke="#6b4a2f" stroke-width="1.4"/>
+      <use href="#wheelSpokes"/>
+      <circle r="9.5" fill="#f0d09a" stroke="#6b4a2f" stroke-width="1.5"/>
+      <circle r="6.2" fill="none" stroke="#c99a5e" stroke-width=".8"/><circle r="3" fill="none" stroke="#c99a5e" stroke-width=".8"/><circle r="1" fill="#c99a5e"/>
+      <g transform="translate(0 -45.5)">
+        <circle r="6.4" fill="#f4a15c" stroke="#6b4a2f" stroke-width="1.3"/>
+        <ellipse cy="1.3" rx="2.3" ry="1.9" fill="#fff6e4"/>
+        <circle cx="-2.5" cy="-1.6" r=".95" fill="#fff6e4"/><circle cx="-.85" cy="-2.9" r=".95" fill="#fff6e4"/><circle cx=".85" cy="-2.9" r=".95" fill="#fff6e4"/><circle cx="2.5" cy="-1.6" r=".95" fill="#fff6e4"/>
+      </g>
+    </g>
+  </defs>
+</svg>
+
+<script src="data/cats.js"></script>
+<script>
+'use strict';
+/* =========================================================================
+   手感數值（改這裡就好；改過記在 README）
+   ========================================================================= */
+const CFG = {
+  ROUND: 20,              // 一局幾秒
+  ZONE: [50, 78],         // 綠區（跑速 km/h）
+  MAX: 100,               // 跑速上限
+  RED_FILL: 1.4,          // 在紅區待幾秒會甩出去
+  RED_COOL: 0.6,          // 回到紅區以下，過熱每秒退多少
+  CHASE: 1.8,             // 跑速追上「想跑多快」的速度（越大反應越快）
+  // 逗貓棒（2026-12-19 照瑞億的直覺改）：要「左右晃」貓才會理你，晃的位置決定快慢；手停住，貓就照自己的狀態跑
+  CHASE_BASE: 62,         // 在貓頭正上方晃 → 貓想跑的速度（綠區正中間）
+  CHASE_K: 95,            // 往前（右）晃多遠 → 想跑多快多少（場景寬度 1 ＝ 95 km/h）；往後（左）晃就變慢
+  WIG_FULL: 0.4,          // 晃多快（場景寬度／秒）貓就完全被逗貓棒吸引；晃得比這個慢，貓只有一部分注意力在逗貓棒上
+  LIE_SPEED: 12,          // 跑速低於這個…
+  LIE_TIME: 1.5,          // …連續幾秒就躺平
+  WAKE_WIGGLE: 0.18,       // 晃多大力才叫得醒（躺平時在哪裡晃都可以）
+  WAKE_TIME: 0.5,         // 要連續晃幾秒
+  CAN_TIME: 3,            // 吃罐頭幾秒（這段時間穩穩待在綠區、不會甩出去）
+  CAN_SPEED: 64,          // 吃罐頭時的跑速（綠區正中間）
+  CAT_HEAD_X: 0.56,       // 貓頭在場景的位置（逗貓棒比這裡前面＝牠要追）
+  DIST_K: 0.16,           // 跑速 → 公尺
+  COUNT: 2.4,             // 開局倒數幾秒（3、2、1 各 0.8 秒；倒數時可以先擺好逗貓棒）
+  START_SPEED: 40,        // 倒數完起跑的跑速（差一點就到綠區，一開跑就要開始調）
+  STREAK: [3, 6, 10, 15], // 連續待在綠區幾秒會跳「連續燃脂」
+};
+// 今天狀態（遊戲性格，每局隨機；不代表真實個性）
+const TYPES = {
+// drive：手停住不晃時，貓自己想跑多快；sens：對逗貓棒多有興趣（越小越要用力晃）
+  disciplined: { label: '自律組', icon: '🏃', tip: '自己會越跑越快，到後面晃逗貓棒讓牠冷靜', drive: t => 52 + 2.4 * t, sens: 1.1 },
+  lazy:        { label: '躺平組', icon: '🛋️', tip: '不晃就不動，要在前面一直晃才肯跑', drive: () => -8, sens: 1 },
+  fickle:      { label: '三分鐘熱度', icon: '🎢', tip: '一下暴衝一下擺爛，看速度換邊晃', drive: (t, s) => 34 + 34 * Math.sin(t * 1.25 + s), sens: 1 },
+};
+// 莎莎當學員時固定是自律組：認養海報寫她是「健身美少女」（貓咪個性出處.md）
+const FIXED_TYPE = { shasha: 'disciplined' };
+
+/* =========================================================================
+   結局（PLAYBOOK 第四節：代號上線後不改名、不刪除；特殊的先判）
+   ========================================================================= */
+const ENDINGS = {
+  fling:   { name: '🌀 甩出滾輪', text: '跑太快直接被滾輪甩出去，在地上轉了三圈才站起來。教練：「安全第一啦！」', hint: '讓牠跑太快會怎樣？' },
+  perfect: { name: '🏅 全勤自律之星', text: '整整 18 秒以上都在綠區！教練莎莎說可以直接去比賽了。', hint: '幾乎全程都在綠區' },
+  canwake: { name: '🥫 罐頭復活術', text: '明明已經躺平，罐頭一開 0.1 秒原地復活。為了吃，每隻都是百米選手。', hint: '躺平的時候開罐頭' },
+  flat3:   { name: '🫠 躺成麻糬', text: '一局躺平三次以上，滾輪變成搖籃。「別叫我，我在用念力燃脂。」', hint: '躺平很多次' },
+  mind:    { name: '🧘 念力燃脂', text: '燃脂不到 3 秒，但貓本人覺得今天練得很充實。', hint: '幾乎沒在動' },
+  star:    { name: '💪 健身房常客', text: '大部分時間都在綠區，汗流浹背、肌肉有感。', hint: 'S 或 A 級' },
+  okay:    { name: '🐾 有在動了', text: '一下快一下慢，但至少有上滾輪。明天繼續！', hint: '隨便練練' },
+  // 2026-12-19 新增（只往後加）
+  lazywin: { name: '🛋️ 躺平組逆襲', text: '今天明明是躺平組，卻被你晃到 S 級。牠自己也嚇一跳：「我…剛剛有在跑？」', hint: '躺平組也拿 S 級' },
+  zen:     { name: '🎢 情緒穩定大師', text: '三分鐘熱度的貓，被你穩穩帶完全程。教練莎莎：「你可以來當助教了。」', hint: '三分鐘熱度也拿 S 級' },
+  brake:   { name: '🛑 煞車達人', text: '自律組越跑越快，你全程幫牠踩好煞車，幾乎沒衝進紅區。', hint: '自律組拿 S 級，而且幾乎不進紅區' },
+  close:   { name: '😰 差點飛出去', text: '差一點點就被甩出滾輪，貓跟你都嚇出一身汗。這應該也算燃脂吧？', hint: '在快甩出去的邊緣救回來' },
+  late:    { name: '⏰ 最後衝刺型', text: '前半場都在混，後半場突然開竅。跟寫暑假作業一模一樣。', hint: '前半場混、後半場才認真' },
+};
+// r：flung 甩出、fat 燃脂秒數、lies 躺平次數、canWhileLying 躺平時開罐頭、type 今天狀態、
+//    maxHeat 過熱最高到多少（1＝甩出）、redT 在紅區待了幾秒、fatAt10 前 10 秒的燃脂秒數
+function pickEnding(r) {   // 只看這一局的結果，不碰畫面（可以單獨測）
+  if (r.flung) return 'fling';
+  if (r.fat >= 18) return 'perfect';
+  if (r.type === 'lazy' && r.fat >= 15) return 'lazywin';
+  if (r.type === 'fickle' && r.fat >= 15) return 'zen';
+  if (r.type === 'disciplined' && r.fat >= 15 && r.redT < 0.5) return 'brake';   // 紅區待不到 0.5 秒（一下下衝過頭不算）
+  if (r.canWhileLying) return 'canwake';
+  if (r.maxHeat >= 0.8) return 'close';
+  if (r.fatAt10 < 3 && r.fat - r.fatAt10 >= 7) return 'late';
+  if (r.lies >= 3) return 'flat3';
+  if (r.fat < 3) return 'mind';
+  if (r.fat >= 12) return 'star';
+  return 'okay';
+}
+function gradeOf(fat, flung) { if (flung) return 'F'; return fat >= 15 ? 'S' : fat >= 12 ? 'A' : fat >= 9 ? 'B' : fat >= 6 ? 'C' : 'D'; }
+
+/* ===== 存檔（PLAYBOOK 3-1：加前綴、包 try/catch） ===== */
+// ===== 全網計數器：全部玩家總共健身幾次（Google Apps Script 網頁應用程式網址，長得像 https://script.google.com/macros/s/……/exec）=====
+// 照胖毛飛彈、擼貓拆彈：後端程式 tools/全網計數器_Code.gs，部署步驟看 README「全網計數器」。沒填或讀不到就不顯示，遊戲照常玩。
+const GAS_COUNTER_URL = "https://script.google.com/macros/s/AKfycbyvStFrfncDL-eOum9K79LOcHIkuMzGfFhb-5gtTjblTaKurop6XkoemszLhyxbhanR/exec";   // 試算表「滾輪健身房計數器」（用戶的雲端硬碟）A1，2026-12-19 部署
+
+const GAME = 'wheel';
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(GAME + '-' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(GAME + '-' + k, JSON.stringify(v)); } catch {} },
+};
+function unlock(id) {
+  let dex = store.get('dex', []); if (!Array.isArray(dex)) dex = [];
+  const isNew = !dex.includes(id);
+  if (isNew) { dex.push(id); store.set('dex', dex); }
+  return isNew;
+}
+
+/* ===== 小工具 ===== */
+const $ = id => document.getElementById(id);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const SITE = 'https://catwarmhouse.org';
+const IMG_V = '1219b';
+// 貓的狀態一律「不拿掉、只註明」（PLAYBOOK 9-3）：status 是手動標的、優先；home／gone 是跟官網同步後才有的
+const CATS = (window.WHEEL_CATS || []).map(c => ({ ...c, img: `img/cats/${c.id}.webp?v=${IMG_V}`, url: `${SITE}/cat/${c.id}.html` }));
+const isHome = c => c.status === 'adopted' || (!c.status && c.home === true);
+const catOn = c => !c.gone || !!c.status;   // 官網下架的不再抽到（手動標過的照常出現）
+const catName = c => (c.status === 'angel' ? '🌈' : '') + c.name + (c.status === 'shop' ? '・店貓' : '');
+
+/* ===== 跟官網同步送養狀態（從「新手志工的一天」搬過來） =====
+   讀官網 data/cats.js 的 window.CAT_DATA（cats 裡 status：wait 等家／home 找到家；adopted＝找到家的清單）。
+   最多等 4 秒；讀不到就照 data/cats.js。官網資料怪怪的（一半以上的貓都找不到）就不套。本機測試加 ?nosite 可以不讀。 */
+const SITE_URL = SITE + '/data/cats.js';
+let siteResult = { applied: false, home: [], gone: [], reason: '還沒讀' };
+function applySiteStatus(site) {
+  const res = { applied: false, home: [], gone: [], reason: '' };
+  const list = a => (Array.isArray(a) ? a : []).filter(c => c && typeof c.id === 'string');
+  if (!site || !Array.isArray(site.cats)) { res.reason = '讀不到官網資料'; return res; }
+  const wait = new Set(list(site.cats).filter(c => c.status !== 'home').map(c => c.id));
+  const home = new Set([...list(site.cats).filter(c => c.status === 'home'), ...list(site.adopted)].map(c => c.id));
+  const missing = CATS.filter(c => !wait.has(c.id) && !home.has(c.id));
+  if (missing.length > CATS.length / 2) { res.reason = `一半以上的貓在官網找不到（${missing.length}/${CATS.length}），先不套用`; return res; }
+  for (const c of CATS) {
+    c.home = home.has(c.id) && !wait.has(c.id);
+    c.gone = !wait.has(c.id) && !home.has(c.id);
+    if (c.home) res.home.push(c.id);
+    if (c.gone) res.gone.push(c.id);
+  }
+  res.applied = true;
+  return res;
+}
+function loadSite() {
+  if (new URLSearchParams(location.search).has('nosite')) return Promise.resolve(null);
+  return new Promise(res => {
+    const sc = document.createElement('script');
+    sc.src = `${SITE_URL}?t=${Math.floor(Date.now() / 600000)}`;   // 官網快取 10 分鐘，t 也 10 分鐘換一次
+    sc.onload = () => res(window.CAT_DATA || null);
+    sc.onerror = () => res(null);
+    document.head.appendChild(sc);
+    setTimeout(() => res(null), 4000);
+  });
+}
+function useSite(data) {
+  siteResult = applySiteStatus(data);
+  if (siteResult.applied) console.info('[官網同步] 找到家：', siteResult.home.join('、') || '無', '／下架不抽：', siteResult.gone.join('、') || '無');
+  else console.info('[官網同步] 沒有套用：', siteResult.reason);
+}
+// 動作圖：1 奔跑A、2 奔跑B、3 暴衝、4 慢慢走、5 躺平、6 被甩飛
+const POSE = { runA: 1, runB: 2, sprint: 3, walk: 4, lie: 5, fly: 6 };
+const COATS = { tabby: '虎斑貓', tuxedo: '賓士貓', cow: '乳牛貓', white: '白貓', black: '黑貓', orange: '橘貓', tortie: '玳瑁貓', calico: '三花貓' };
+function buildCat(coat) {   // 6 張動作圖都先放進去，切換時只換 class，不會閃
+  $('cat').innerHTML = Object.entries(POSE).map(([k, n]) => `<img data-pose="${k}" src="img/run/${coat}_${n}.webp?v=${IMG_V}" alt="">`).join('') + '<span class="fx" id="fx"></span>';
+}
+let curPose = '';
+function setPose(k) { if (k === curPose) return; curPose = k; for (const im of $('cat').children) if (im.dataset.pose) im.classList.toggle('on', im.dataset.pose === k); }
+const params = new URLSearchParams(location.search);
+
+/* ===== 音效（Web Audio 合成，按開始才建立：iPhone 規定） ===== */
+let AC = null, muted = store.get('muted', false) === true;
+function ensureAudio() { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch {} }
+function tone(f, d = 0.1, type = 'square', vol = 0.06, slide = 0) {
+  if (muted || !AC) return;
+  const t = AC.currentTime, o = AC.createOscillator(), g = AC.createGain();
+  o.type = type; o.frequency.setValueAtTime(f, t); if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(40, f + slide), t + d);
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+  o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d + 0.02);
+}
+const SFX = {
+  step: v => tone(180 + v * 2, 0.04, 'triangle', 0.035),
+  zone: () => tone(880, 0.08, 'square', 0.04),
+  warn: () => tone(220, 0.08, 'sawtooth', 0.04),
+  fling: () => { tone(600, 0.5, 'sawtooth', 0.07, -500); },
+  lie: () => tone(300, 0.4, 'sine', 0.06, -180),
+  wake: () => { tone(500, 0.08); setTimeout(() => tone(800, 0.1), 80); },
+  can: () => { tone(1200, 0.05, 'square', 0.05); setTimeout(() => tone(1600, 0.12, 'square', 0.05), 60); },
+  end: () => [523, 659, 784].forEach((f, i) => setTimeout(() => tone(f, 0.14, 'square', 0.05), i * 110)),
+  count: () => tone(660, 0.1, 'square', 0.05),
+  go: () => tone(990, 0.25, 'square', 0.06),
+  streak: n => [0, 1, 2].forEach(i => setTimeout(() => tone(700 + n * 25 + i * 160, 0.07, 'square', 0.045), i * 70)),
+  record: () => [659, 784, 988, 1319].forEach((f, i) => setTimeout(() => tone(f, 0.12, 'square', 0.05), 450 + i * 100)),
+};
+/* ---------- 背景音樂：Flow Music 生的 8-bit 曲「Cat Wheel Gym」A 版（2026-12-19 瑞億選的），用胖毛飛彈的 tools/做配樂循環.py 切成無縫循環（audio/bgm.mp3＋bgm.json） ----------
+   程式照抄胖毛飛彈：按「開始健身」才下載（不拖慢開頁），下載完一直循環，重開一局不會從頭。靜音鍵一起管、切 App 就暫停。
+   檔案還沒放進來時什麼都不會發生（載不到就算了）。 */
+const BGM_VOL = 0.045;       // 背景音樂音量（2026-12-19 瑞億嫌 0.08 太大聲）：要壓在音效（0.035～0.07）下面
+const BGM_V = '20261219';    // 換曲子就改這個號碼，手機才不會用快取的舊檔
+const BGM = { gain: null, src: null, buf: null, meta: null, loading: false };
+function bgmStart() {
+  if (!AC || muted || BGM.src) return;
+  if (!BGM.buf) { bgmLoad(); return; }
+  if (!BGM.gain) { BGM.gain = AC.createGain(); BGM.gain.connect(AC.destination); }
+  BGM.gain.gain.cancelScheduledValues(AC.currentTime);
+  BGM.gain.gain.setValueAtTime(0, AC.currentTime); BGM.gain.gain.linearRampToValueAtTime(BGM_VOL, AC.currentTime + 0.4);
+  const src = AC.createBufferSource(); src.buffer = BGM.buf; src.loop = true;
+  src.loopStart = BGM.meta.loopStart; src.loopEnd = BGM.meta.loopStart + BGM.meta.loopLen;
+  src.connect(BGM.gain); src.start(0, BGM.meta.loopStart); BGM.src = src;
+}
+function bgmStop() { if (BGM.src) { try { BGM.src.stop(); } catch {} BGM.src = null; } }
+async function bgmLoad() {
+  if (BGM.loading || !AC) return; BGM.loading = true;
+  try {
+    const [meta, ab] = await Promise.all([
+      fetch(`audio/bgm.json?v=${BGM_V}`).then(r => r.json()),
+      fetch(`audio/bgm.mp3?v=${BGM_V}`).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }),
+    ]);
+    BGM.buf = await new Promise((ok, ng) => { const p = AC.decodeAudioData(ab, ok, ng); if (p && p.catch) p.catch(ng); });   // 舊 Safari 只吃 callback
+    BGM.meta = meta; bgmStart();
+  } catch { BGM.loading = false; }    // 載不到就算了，下次按開始再試
+}
+// 切到別的 App／分頁就整個暫停（音樂、音效都停），回來再繼續
+document.addEventListener('visibilitychange', () => { if (!AC) return; if (document.hidden) AC.suspend(); else if (!muted) AC.resume(); });
+function setMute(m) { muted = m; store.set('muted', m); if (m) bgmStop(); else bgmStart(); $('muteBtn').textContent = m ? '🔇' : '🔊'; $('muteBtn').setAttribute('aria-label', m ? '取消靜音' : '靜音'); }
+$('muteBtn').onclick = () => { ensureAudio(); setMute(!muted); };
+setMute(muted);
+const buzz = ms => { try { navigator.vibrate && navigator.vibrate(ms); } catch {} };
+
+/* =========================================================================
+   遊戲狀態：step(dt) 只改狀態，draw() 只負責畫（PLAYBOOK 十-2）
+   ========================================================================= */
+const S = { phase: 'title' };
+function newRound(catId, typeId) {
+  const pool = CATS.filter(catOn);
+  const cat = CATS.find(c => c.id === catId) || pick(pool.length ? pool : CATS);
+  const type = FIXED_TYPE[cat.id] || (TYPES[typeId] ? typeId : pick(Object.keys(TYPES)));
+  Object.assign(S, {
+    phase: 'count', countT: CFG.COUNT, cat, type, t: 0, v: 8, want: 8, heat: 0, fat: 0, dist: 0,
+    streak: 0, nextMile: 0, bestStreak: 0, maxHeat: 0, redT: 0, fatAt10: null, interest: 0,
+    lureX: CFG.CAT_HEAD_X + 0.1, lureVX: 0, wig: 0, touched: false,
+    lowFor: 0, lying: false, wakeFor: 0, lies: 0,
+    can: 1, canT: 0, canWhileLying: false, flung: false, seed: Math.random() * 6,
+    inZone: false, angle: 0, phaseRun: 0, stepAcc: 0, lastLure: null, demoT: 0, flyT: 0,
+  });
+}
+
+const DEMO_TIME = 5;   // 開場示範幾秒（前兩局才有，點畫面可以跳過）
+function step(dt) {
+  if (S.phase === 'over' && S.flung) { S.flyT += dt; return; }
+  if (S.phase === 'demo') {
+    // 開場示範：逗貓棒自己往前、往後移，讓玩家看到貓跟著加速、減速
+    S.demoT += dt;
+    // 示範：逗貓棒先在貓前面左右晃（加速），再到後面左右晃（減速）
+    const k = S.demoT < 2.5 ? 1 : -1, wob = Math.sin(S.demoT * 14);
+    S.lureX += ((CFG.CAT_HEAD_X + 0.22 * k + 0.07 * wob) - S.lureX) * Math.min(1, dt * 8);
+    S.lureVX = Math.cos(S.demoT * 14) * 1.2; S.wig = 1;
+    S.v += ((k > 0 ? 70 : 15) - S.v) * Math.min(1, dt * 1.6);
+    S.angle -= S.v * 9 * dt; S.phaseRun += (S.v / 9 + 2) * dt;
+    if (S.demoT >= DEMO_TIME) beginPlay();
+    return;
+  }
+  if (S.phase === 'count') {
+    // 開局倒數：貓原地慢慢走，玩家可以先把逗貓棒擺好
+    const before = Math.ceil(S.countT / (CFG.COUNT / 3));
+    S.countT -= dt;
+    const now = Math.ceil(S.countT / (CFG.COUNT / 3));
+    if (now !== before && now > 0) { banner(String(now)); SFX.count(); }
+    S.wig += (Math.min(2.2, Math.abs(S.lureVX)) - S.wig) * Math.min(1, dt * 4);
+    S.lureVX *= Math.pow(0.02, dt);
+    S.v += (14 - S.v) * Math.min(1, dt * 3);
+    S.angle -= S.v * 9 * dt; S.phaseRun += (S.v / 9 + 2) * dt;
+    if (S.countT <= 0) go();
+    return;
+  }
+  if (S.phase !== 'play') return;
+  const T = TYPES[S.type];
+  S.t += dt;
+  // 逗貓棒晃動的程度（平滑過的速度，單位：場景寬度／秒）
+  S.wig += (Math.min(2.2, Math.abs(S.lureVX)) - S.wig) * Math.min(1, dt * 4);
+  S.lureVX *= Math.pow(0.02, dt);   // 手指停下來，速度慢慢歸零
+  if (S.canT > 0) S.canT -= dt;
+
+  if (S.lying) {
+    // 躺平中：要連續晃逗貓棒，或開罐頭才會起來
+    S.want = 0;
+    S.wakeFor = S.wig > CFG.WAKE_WIGGLE ? S.wakeFor + dt : Math.max(0, S.wakeFor - dt);
+    if (S.wakeFor >= CFG.WAKE_TIME || S.canT > 0) { S.lying = false; S.wakeFor = 0; S.lowFor = 0; S.v = 30; event('wake'); }
+  } else if (S.canT > 0) {
+    // 吃罐頭：不管逗貓棒在哪，都乖乖跑在綠區正中間
+    S.want = CFG.CAN_SPEED;
+  } else {
+    const ahead = S.lureX - CFG.CAT_HEAD_X;
+    // 晃得越起勁，貓越照逗貓棒的位置跑（前面快、後面慢）；手停住，就慢慢回到牠自己的狀態
+    // 曲線前段上升快：輕輕晃也有七成效果，不用晃到手痠
+    S.interest = 1 - Math.pow(1 - clamp(S.wig * T.sens / CFG.WIG_FULL, 0, 1), 2);
+    const target = CFG.CHASE_BASE + CFG.CHASE_K * ahead;
+    S.want = clamp((1 - S.interest) * T.drive(S.t, S.seed) + S.interest * target, 0, CFG.MAX + 20);
+  }
+  // 吃罐頭時很快就跑到綠區（約 0.3 秒），平常照 CHASE 慢慢追
+  S.v += (S.want - S.v) * Math.min(1, dt * (S.canT > 0 ? 6 : CFG.CHASE));
+  S.v = clamp(S.v, 0, CFG.MAX);
+
+  // 綠區燃脂、紅區過熱
+  const [lo, hi] = CFG.ZONE;
+  const inZone = !S.lying && S.v >= lo && S.v <= hi;
+  if (inZone && !S.inZone) event('zone');
+  S.inZone = inZone;
+  if (inZone) {
+    S.fat += dt; S.streak += dt; S.bestStreak = Math.max(S.bestStreak, S.streak);
+    const mile = CFG.STREAK[S.nextMile];
+    if (mile && S.streak >= mile) { S.nextMile++; event('streak', mile); }
+  } else { S.streak = 0; S.nextMile = 0; }
+  if (S.v > hi) S.redT += dt;
+  if (S.v > hi && S.canT <= 0) { S.heat += dt / CFG.RED_FILL; } else S.heat = Math.max(0, S.heat - dt * CFG.RED_COOL);
+  S.maxHeat = Math.max(S.maxHeat, Math.min(1, S.heat));
+  if (S.heat >= 1) { S.flung = true; return finish(); }
+  if (S.fatAt10 === null && S.t >= CFG.ROUND / 2) S.fatAt10 = S.fat;
+  // 太慢太久 → 躺平
+  if (!S.lying) {
+    S.lowFor = S.v < CFG.LIE_SPEED ? S.lowFor + dt : 0;
+    if (S.lowFor >= CFG.LIE_TIME && S.canT <= 0) { S.lying = true; S.lies++; S.v = 0; event('lie'); }
+  }
+  S.dist += S.v * CFG.DIST_K * dt;
+  S.angle -= S.v * 9 * dt;                 // 往右跑：滾輪逆時針轉
+  S.phaseRun += (S.v / 9 + (S.v > 1 ? 2 : 0)) * dt;
+  S.stepAcc += S.v * dt; if (S.stepAcc > 34) { S.stepAcc = 0; SFX.step(S.v); }
+  if (S.t >= CFG.ROUND) finish();
+}
+
+/* 遊戲裡發生的事：音效、教練台詞、字卡 */
+const LINES = {
+  idle: ['準備好了嗎？', '逗貓棒拿好！'],
+  zone: ['很好，保持！', '就是這個速度！', '燃脂中🔥'],
+  fast: ['太快了啦！', '慢一點！要甩出去了！', '到後面晃！'],
+  slow: ['再快一點！', '在前面晃逗貓棒！', '用跑的不是用走的！'],
+  lie: ['起來！念力不算！', '又躺平了…', '別睡！'],
+  wake: ['復活了！', '好，繼續！'],
+  can: ['罐頭…我也要', '為了吃跑最快'],
+  streak: ['漂亮！保持！', '節奏超好！', '這就是燃脂！', '肌肉在燃燒🔥'],
+};
+let lastSay = '', sayT = 0;
+function say(k, force) {
+  if (!force && S.t - sayT < 1.4) return;
+  const opts = LINES[k].filter(l => l !== lastSay);
+  lastSay = pick(opts.length ? opts : LINES[k]); sayT = S.t || 0;
+  $('bubble').textContent = lastSay;
+}
+let bannerTimer = 0;
+function banner(txt) { const b = $('banner'); b.textContent = txt; b.classList.add('on'); clearTimeout(bannerTimer); bannerTimer = setTimeout(() => b.classList.remove('on'), 900); }
+function event(k, n) {
+  if (k === 'zone') { SFX.zone(); say('zone'); }
+  if (k === 'lie') { SFX.lie(); say('lie', true); banner('💤 躺平了'); buzz(40); }
+  if (k === 'wake') { SFX.wake(); say('wake', true); }
+  if (k === 'streak') { SFX.streak(n); say('streak', true); banner(`🔥 連續燃脂 ${n} 秒！`); buzz(20); }
+}
+
+/* ===== 操作：在舞台上按住左右晃＝移動逗貓棒（晃動的快慢＝貓有多感興趣，位置＝要加速還是減速） ===== */
+const scene = $('scene');
+function lureFrom(e) {
+  const r = scene.getBoundingClientRect();
+  const x = clamp((e.clientX - r.left) / r.width, 0.08, 0.95);
+  const now = performance.now();
+  if (S.lastLure) { const dt = Math.max(0.008, (now - S.lastLure.t) / 1000); S.lureVX = 0.6 * S.lureVX + 0.4 * ((x - S.lastLure.x) / dt); }
+  S.lastLure = { x, t: now };
+  S.lureX = x; S.touched = true;
+}
+const canSteer = () => S.phase === 'play' || S.phase === 'count';
+$('stage').addEventListener('pointerdown', e => { if (S.phase === 'demo') { beginPlay(); return; } if (!canSteer()) return; $('stage').setPointerCapture(e.pointerId); S.lastLure = null; lureFrom(e); });
+$('stage').addEventListener('pointermove', e => { if (canSteer() && (e.buttons || e.pointerType === 'touch')) lureFrom(e); });
+$('stage').addEventListener('pointerup', () => { S.lastLure = null; });
+
+$('canBtn').onclick = () => {
+  if (S.phase !== 'play' || S.can <= 0) return;
+  S.can--; S.canT = CFG.CAN_TIME; if (S.lying) S.canWhileLying = true;
+  SFX.can(); say('can', true); banner('🥫 開罐頭！'); buzz(30);
+};
+
+/* ===== 畫面 ===== */
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let puffAt = 0;
+function puff() {   // 燃脂特效：從貓背上冒 🔥💦，動畫跑完自己刪掉
+  if (REDUCE) return;
+  const el = document.createElement('span');
+  el.className = 'puff'; el.textContent = Math.random() < 0.6 ? '🔥' : '💦';
+  el.style.left = (40 + Math.random() * 18) + '%'; el.style.bottom = (32 + Math.random() * 10) + '%';
+  el.style.setProperty('--dx', ((Math.random() - 0.5) * 8) + 'cqmin');
+  el.addEventListener('animationend', () => el.remove());
+  $('fxl').appendChild(el);
+}
+// 開始畫面的小滾輪：隨機一種花色的貓在上面跑
+const heroCoat = pick(Object.keys(COATS));
+$('heroA').src = `img/run/${heroCoat}_1.webp?v=${IMG_V}`; $('heroB').src = `img/run/${heroCoat}_2.webp?v=${IMG_V}`;
+function drawTitle() {
+  const played = store.get('played', 0) | 0, best = +store.get('best', 0) || 0;
+  const dex = getDex(), seen = getSeen(), ids = Object.keys(ENDINGS);
+  $('mine').hidden = played <= 0;
+  $('mine').textContent = `最佳紀錄 ${best.toFixed(1)} 秒｜結局 ${ids.filter(i => dex.includes(i)).length}/${ids.length}｜學員 ${CATS.filter(c => seen[c.id] != null).length} 隻`;
+}
+function draw() {
+  const now = performance.now();
+  if (S.phase === 'title') {
+    const k = Math.floor(now / 150) % 2;
+    $('heroA').classList.toggle('on', k === 0); $('heroB').classList.toggle('on', k === 1);
+    if (!REDUCE) $('heroWheel').style.transform = `rotate(${-now * 0.3}deg)`;
+    return;
+  }
+  const [lo, hi] = CFG.ZONE;
+  $('timeBar').style.transform = `scaleX(${clamp(1 - S.t / CFG.ROUND, 0, 1)})`;
+  $('needle').style.left = (S.v / CFG.MAX * 100) + '%';
+  $('heat').style.width = (S.heat * 100) + '%';
+  $('spd').textContent = Math.round(S.v);
+  $('fat').textContent = S.fat.toFixed(1);
+  $('dist').textContent = Math.round(S.dist);
+  $('rim').style.transform = `rotate(${S.angle}deg)`;
+  $('ghost').style.opacity = clamp((S.v - 45) / 45, 0, 0.35);   // 跑快時輻條出現殘影
+  $('lines').style.opacity = clamp((S.v - 40) / 50, 0, 0.9);
+  // 貓：照狀態換動作圖。跑步＝奔跑 A／B 輪流（跑越快換越快）
+  const cat = $('cat'), [zlo, zhi] = CFG.ZONE;
+  let pose, tf = '';
+  if (S.phase === 'over' && S.flung) {
+    pose = 'fly'; const f = Math.min(1, S.flyT / 0.8);
+    tf = `translate(${-60 * f}%, ${-90 * f + 120 * f * f}%) rotate(${-540 * f}deg)`;   // 往後上方甩出去、轉圈
+  } else if (S.lying) { pose = 'lie'; }
+  else if (S.v > zhi || S.heat > 0.15) { pose = Math.sin(S.phaseRun * Math.PI * 1.5) > 0 ? 'sprint' : 'runA'; tf = `translate(${Math.sin(now / 30) * 1.2}%, 0)`; }
+  else if (S.v < Math.max(CFG.LIE_SPEED + 6, zlo - 25)) { pose = 'walk'; tf = `translateY(${-Math.abs(Math.sin(S.phaseRun * Math.PI)) * 2}%)`; }
+  else { pose = (Math.floor(S.phaseRun * 2) % 2) ? 'runB' : 'runA'; }
+  setPose(pose); cat.style.transform = tf;
+  const fx = $('fx');
+  if (fx) { fx.textContent = S.lying ? '💤' : S.canT > 0 ? '😻' : ''; fx.style.opacity = fx.textContent ? 1 : 0; }
+  if (S.phase === 'play' && S.inZone && now - puffAt > 260) { puffAt = now; puff(); }
+  $('ruler').style.setProperty('--split', CFG.CAT_HEAD_X);
+  // 示範字幕／倒數時說明今天狀態
+  const cap = $('demoCap'), T = TYPES[S.type];
+  cap.hidden = S.phase !== 'demo' && S.phase !== 'count';
+  if (S.phase === 'demo') cap.innerHTML = (S.demoT < 2.5 ? '在貓前面左右晃 → 加速 🏃' : '在貓後面左右晃 → 減速 🐢') + '<small>綠區才會燃脂｜點畫面跳過示範</small>';
+  if (S.phase === 'count') cap.innerHTML = `${T.icon} ${esc(S.cat.name)}今天是「${T.label}」<small>${esc(T.tip)}</small>`;
+  // 逗貓棒：跟著手指，晃的時候羽毛擺動
+  const lure = $('lure'); lure.style.left = (S.lureX * 100) + '%';
+  const swing = clamp(-S.lureVX * 18, -35, 35);
+  $('stick').style.transform = `rotate(${swing * 0.4}deg)`;
+  $('toy').style.transform = `rotate(${swing + Math.sin(now / 120) * 6 * Math.min(1, S.wig)}deg)`;
+  $('hint').hidden = S.touched || !canSteer();
+  // 狀態列＋教練
+  let st = '';
+  if (S.phase === 'demo') { st = '👀 先看示範'; }
+  else if (S.phase === 'count') { st = '⏱️ 準備…先把逗貓棒擺好'; }
+  else if (S.lying) { st = '💤 躺平了！用力晃逗貓棒叫醒牠（或開罐頭）'; }
+  else if (S.v > hi) { st = S.interest < 0.3 ? '🔥 太快了！到貓後面左右晃，讓牠慢下來' : '🔥 太快了！往後一點晃'; if (S.phase === 'play') say('fast'); if (Math.random() < 0.03) SFX.warn(); }
+  else if (S.v < lo) { st = S.interest < 0.3 ? '🐢 太慢了！在貓前面左右晃逗貓棒' : '🐢 太慢了！往前一點晃'; if (S.phase === 'play' && S.t > 1.5) say('slow'); }
+  else st = S.streak >= 3 ? `🔥 連續燃脂 ${Math.floor(S.streak)} 秒！` : '✅ 燃脂中，保持這個速度';
+  $('status').textContent = st;
+  $('canBtn').disabled = S.can <= 0 || S.phase !== 'play';
+  $('canBtn').textContent = S.canT > 0 ? '🥫 吃罐頭中，穩穩跑！' : `🥫 開罐頭（剩 ${S.can} 次）`;
+}
+
+/* ===== 主迴圈（?freeze 時不自己跑，測試用 __wheel.step 手動推進） ===== */
+const FREEZE = params.has('freeze');
+let last = 0;
+function loop(now) {
+  const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
+  if (!FREEZE) step(dt);
+  draw();
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+/* ===== 存檔讀取（讀出來先檢查型別，PLAYBOOK 3-1） ===== */
+function getDex() { const d = store.get('dex', []); return Array.isArray(d) ? d : []; }
+// wheel-cats：帶過的貓 → 那隻貓的最佳燃脂秒數，例如 {"doudou": 12.3}
+function getSeen() {
+  const o = store.get('cats', {}); const res = {};
+  if (o && typeof o === 'object' && !Array.isArray(o)) for (const [k, v] of Object.entries(o)) if (typeof v === 'number' && isFinite(v)) res[k] = v;
+  return res;
+}
+
+/* ---------- 全網計數器（照胖毛飛彈：開場讀一次，每練完一局在背景 +1） ----------
+   只送「+1」，不送任何玩家資料。讀不到就不顯示；+1 失敗就算了，不重試、不擋遊戲。
+   畫面上的數字＝伺服器回來最大的數＋還在路上的 +1。網址加 ?nocount 只讀不加（測試用）。 */
+const counterUrl = /^https:\/\/script\.google\.com\//.test(GAS_COUNTER_URL) ? GAS_COUNTER_URL : '';
+const COUNT_ADD = !params.has('nocount');
+const GC = { server: null, pending: 0 };
+const fmtN = n => n.toLocaleString('en-US');
+function counterFetch(add) {
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 10000);
+  const url = counterUrl + (add ? (counterUrl.includes('?') ? '&' : '?') + 'action=add' : '');
+  return fetch(url, { cache: 'no-store', signal: ctl.signal })
+    .then(r => r.ok ? r.json() : Promise.reject(new Error('http ' + r.status)))
+    .then(d => { const n = Number(d && d.count); if (!Number.isFinite(n) || n < 0) throw new Error('bad'); return Math.floor(n); })
+    .finally(() => clearTimeout(timer));
+}
+function drawGlobal(bump) {
+  const on = GC.server != null, n = on ? GC.server + GC.pending : 0;
+  $('gBadge').hidden = !on; $('rGlobal').hidden = !on;
+  if (!on) return;
+  for (const id of ['gCount', 'rGlobalN']) { const el = $(id); el.textContent = fmtN(n); if (bump) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); } }
+}
+function loadGlobal() {
+  if (!counterUrl) return;
+  counterFetch(false).then(n => { GC.server = Math.max(GC.server ?? 0, n); drawGlobal(); }).catch(() => {});
+}
+async function addGlobal() {
+  if (!counterUrl || !COUNT_ADD) return;
+  GC.pending++; drawGlobal(true);
+  try { const n = await counterFetch(true); GC.server = Math.max(GC.server ?? 0, n); } catch {}
+  GC.pending--; drawGlobal();
+}
+
+/* ===== 流程 ===== */
+function show(id) { for (const s of ['titleScreen', 'playScreen']) $(s).hidden = s !== id; if (id === 'titleScreen') drawTitle(); }
+function startRun(catId, typeId) {
+  ensureAudio(); bgmStart();
+  newRound(catId, typeId);
+  const T = TYPES[S.type];
+  buildCat(S.cat.coat || 'tabby'); curPose = '';
+  // 前兩局先看示範（點畫面跳過），之後直接倒數
+  if ((store.get('played', 0) | 0) < 2 && !params.has('nodemo')) { S.phase = 'demo'; S.lureX = CFG.CAT_HEAD_X; S.v = 20; }
+  $('catChip').textContent = `學員：${catName(S.cat)}`;
+  $('typeChip').textContent = `今天狀態：${T.icon} ${T.label}`;
+  $('zone').style.left = CFG.ZONE[0] + '%'; $('zone').style.width = (CFG.ZONE[1] - CFG.ZONE[0]) + '%';
+  $('red').style.left = CFG.ZONE[1] + '%';
+  $('resModal').hidden = true; $('cardModal').hidden = true; $('dexModal').hidden = true;
+  $('banner').classList.remove('on'); $('fxl').innerHTML = '';
+  // 莎莎是教練；抽到莎莎當學員時，教練位置換成計時器（不會自己教自己）
+  const self = S.cat.id === 'shasha';
+  $('coach').classList.toggle('self', self);
+  $('coachWho').textContent = self ? '莎莎親自下場' : '教練・莎莎';
+  lastSay = ''; sayT = -9;
+  $('bubble').textContent = self ? '教練今天親自下場！' : S.type === 'disciplined' ? '牠今天很拚，到後面晃幫牠踩煞車！' : S.type === 'lazy' ? '今天很懶…在前面一直晃！' : '情緒不穩，看速度換邊晃！';
+  show('playScreen');
+  if (S.phase === 'count') { banner('3'); SFX.count(); }
+}
+function beginPlay() {   // 示範結束 → 倒數
+  if (S.phase !== 'demo') return;
+  Object.assign(S, { phase: 'count', countT: CFG.COUNT, t: 0, v: 14, lureX: CFG.CAT_HEAD_X + 0.1, lureVX: 0, wig: 0, fat: 0, dist: 0, heat: 0, lowFor: 0 });
+  banner('3'); SFX.count();
+}
+function go() {   // 倒數完 → 開跑
+  Object.assign(S, { phase: 'play', t: 0, v: CFG.START_SPEED, want: CFG.START_SPEED, heat: 0, lowFor: 0, fat: 0, dist: 0 });
+  banner('開跑！🏃'); SFX.go(); buzz(30);
+}
+function catLine(c) {   // 結算卡最下面那行：照貓現在的狀態寫（PLAYBOOK 9-3）
+  const n = esc(c.name), link = t => `<a href="${c.url}" target="_blank" rel="noopener">${t}</a>`;
+  if (c.status === 'angel') return `🌈 ${n}是彩虹橋小天使，貓窩會一直記得牠`;
+  if (c.status === 'shop') return link(`🏪 ${n}現在是店貓 → 認識牠`);
+  if (isHome(c)) return `🎉 ${n}已經找到家了`;
+  return link(`🏠 ${n}還在日日暖暖中途貓窩等家 → 認識牠`);
+}
+function finish() {
+  if (S.phase !== 'play') return;
+  S.phase = 'over';
+  if (S.fatAt10 === null) S.fatAt10 = S.fat;
+  const r = { flung: S.flung, fat: S.fat, lies: S.lies, canWhileLying: S.canWhileLying, type: S.type, maxHeat: S.maxHeat, redT: S.redT, fatAt10: S.fatAt10 };
+  const end = pickEnding(r), isNew = unlock(end);
+  const grade = gradeOf(S.fat, S.flung);
+  const played = store.get('played', 0) | 0;
+  store.set('played', played + 1);
+  $('rMine').textContent = fmtN(played + 1); addGlobal();   // 自己第幾次＋全網 +1
+  const prevBest = +store.get('best', 0) || 0, score = S.flung ? 0 : +S.fat.toFixed(1);
+  const isRecord = played > 0 && score > prevBest;
+  if (score > prevBest) store.set('best', score);
+  const seen = getSeen(); seen[S.cat.id] = Math.max(seen[S.cat.id] || 0, score); store.set('cats', seen);
+  if (S.flung) { $('bubble').textContent = '安全第一啦！'; SFX.fling(); buzz([60, 40, 60]); banner('🌀 甩出去了！'); } else { SFX.end(); if (isRecord) SFX.record(); }
+  const disc = S.fat >= 10;
+  S.result = { end, grade, disc, isRecord };
+  setTimeout(() => {
+    $('resImg').src = S.cat.img;
+    $('resStamp').hidden = !isHome(S.cat);
+    $('resGrade').textContent = grade;
+    $('resName').textContent = `學員 ${catName(S.cat)}`;
+    $('resGroup').textContent = disc ? '🏃 自律跑步組' : '🛋️ 躺平耍廢組';
+    $('resGroup').className = 'group' + (disc ? '' : ' lazy');
+    $('resFat').textContent = S.fat.toFixed(1) + ' 秒';
+    $('resDist').textContent = Math.round(S.dist) + ' m';
+    $('resBest').innerHTML = Math.max(prevBest, score).toFixed(1) + ' 秒' + (isRecord ? '<span class="rec">🎉 新紀錄！</span>' : '');
+    $('endName').innerHTML = esc(ENDINGS[end].name) + (isNew ? '<button class="new" type="button" id="newBtn">新結局！看圖鑑 →</button>' : '');
+    if (isNew) $('newBtn').onclick = () => openDex('end', end);
+    $('endText').textContent = ENDINGS[end].text;
+    $('adopt').innerHTML = catLine(S.cat);
+    $('resModal').hidden = false;
+    $('resSheet').scrollTop = 0;
+  }, S.flung ? 1100 : 300);
+}
+$('startBtn').onclick = () => startRun();
+$('againBtn').onclick = () => startRun();
+$('sameBtn').onclick = () => startRun(S.cat.id, S.type);   // 同一隻、同一種今天狀態再挑戰
+
+/* ===== 戰報圖：用 canvas 畫一張 1080×1350（IG 直式 4:5）的圖 ===== */
+const shareText = () => { const r = S.result; return `我帶${S.cat.name}跑滾輪，燃脂 ${S.fat.toFixed(1)} 秒、${r.grade} 級，結果是【${r.disc ? '自律跑步組' : '躺平耍廢組'}】🤣\n你家的貓是哪一組？1 自律跑步組／2 躺平耍廢組\n${location.origin + location.pathname}\n#滾輪健身房 日日暖暖中途貓窩・領養代替購買 @maowo_ayi`; };
+const loadImg = src => new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
+const FONT = 'system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif';
+function rrect(g, x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
+async function makeCard() {
+  const W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const g = cv.getContext('2d'), r = S.result, T = TYPES[S.type];
+  const txt = (t, x, y, size, color, weight = 900, align = 'center') => { g.font = `${weight} ${size}px ${FONT}`; g.fillStyle = color; g.textAlign = align; g.fillText(t, x, y); };
+  g.fillStyle = '#f3e3cf'; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#fff6ea'; rrect(g, 40, 40, W - 80, H - 80, 48); g.fill();
+  txt('日日暖暖中途貓窩・滾輪健身房', W / 2, 130, 40, '#b8541f');
+  txt('逗貓棒健身教練', W / 2, 215, 76, '#4a3426');
+  // 貓的照片（圓底）＋等級
+  g.fillStyle = '#f6ebde'; g.beginPath(); g.arc(W / 2, 540, 270, 0, Math.PI * 2); g.fill();
+  const im = await loadImg(S.cat.img);
+  if (im) { const k = Math.min(440 / im.width, 440 / im.height); g.drawImage(im, W / 2 - im.width * k / 2, 540 - im.height * k / 2, im.width * k, im.height * k); }
+  g.save(); g.translate(W / 2 + 250, 330); g.rotate(0.12);
+  g.fillStyle = '#e2703a'; g.beginPath(); g.arc(0, 0, 92, 0, Math.PI * 2); g.fill();
+  txt(r.grade, 0, 44, 128, '#fff'); g.restore();
+  if (isHome(S.cat)) { g.save(); g.translate(W / 2 - 230, 770); g.rotate(-0.14); g.strokeStyle = '#e05a4f'; g.lineWidth = 8; g.fillStyle = '#ffffffee'; rrect(g, -150, -50, 300, 90, 16); g.fill(); g.stroke(); txt('找到家了 🎉', 0, 16, 44, '#e05a4f'); g.restore(); }
+  txt(`學員 ${catName(S.cat)}`, W / 2, 900, 64, '#4a3426');
+  txt(`今天狀態：${T.icon} ${T.label}`, W / 2, 962, 38, '#8a6f58', 800);
+  // 分組
+  const grp = r.disc ? '🏃 自律跑步組' : '🛋️ 躺平耍廢組';
+  g.font = `900 52px ${FONT}`; const gw = g.measureText(grp).width + 80;
+  g.fillStyle = r.disc ? '#e4f5ea' : '#efe6ff'; rrect(g, W / 2 - gw / 2, 995, gw, 84, 42); g.fill();
+  txt(grp, W / 2, 1055, 52, r.disc ? '#3f9f5f' : '#7a5cc0');
+  txt(`燃脂 ${S.fat.toFixed(1)} 秒｜跑了 ${Math.round(S.dist)} m`, W / 2, 1145, 44, '#4a3426', 800);
+  txt(ENDINGS[r.end].name, W / 2, 1205, 40, '#b8541f');
+  txt('你家的貓是哪一組？ 1 自律跑步組｜2 躺平耍廢組', W / 2, 1262, 32, '#8a6f58', 800);
+  txt('🧵 開發志工 Threads @maowo_ayi', W - 70, 1300, 26, '#b29c88', 800, 'right');
+  return cv;
+}
+let cardBlob = null;
+$('shareBtn').onclick = async () => {
+  if (!S.result) return;
+  $('shareBtn').textContent = '產生中…';
+  try {
+    const cv = await makeCard();
+    const url = cv.toDataURL('image/png');
+    $('cardImg').src = url; $('cardSave').href = url;
+    cardBlob = await new Promise(res => cv.toBlob(res, 'image/png'));
+  } catch { cardBlob = null; }
+  $('shareBtn').textContent = '📸 戰報圖';
+  const file = cardBlob && new File([cardBlob], '滾輪健身房戰報.png', { type: 'image/png' });
+  $('cardShare').hidden = !(file && navigator.canShare && navigator.canShare({ files: [file] }));
+  $('cardModal').hidden = false;
+};
+$('cardShare').onclick = async () => {
+  try { await navigator.share({ files: [new File([cardBlob], '滾輪健身房戰報.png', { type: 'image/png' })], text: shareText() }); } catch {}
+};
+$('copyBtn').onclick = async () => {
+  try { await navigator.clipboard.writeText(shareText()); $('copyBtn').textContent = '已複製 ✓'; } catch { $('copyBtn').textContent = '複製失敗，請手動截圖'; }
+  setTimeout(() => $('copyBtn').textContent = '複製戰績文字', 1500);
+};
+$('cardClose').onclick = () => { $('cardModal').hidden = true; };
+
+/* ===== 圖鑑：結局＋學員（帶過哪些貓跑步） ===== */
+let dexTab = 'end';
+function openDex(tab, focus) {
+  if (tab) dexTab = tab;
+  const dex = getDex(), seen = getSeen(), ids = Object.keys(ENDINGS);
+  const cats = CATS.filter(c => catOn(c) || seen[c.id] != null);   // 官網下架的，帶過才留在圖鑑裡
+  $('tabEnd').textContent = `🏆 結局 ${ids.filter(i => dex.includes(i)).length}/${ids.length}`;
+  $('tabCat').textContent = `🐾 學員 ${cats.filter(c => seen[c.id] != null).length}/${cats.length}`;
+  $('tabEnd').setAttribute('aria-selected', dexTab === 'end'); $('tabCat').setAttribute('aria-selected', dexTab === 'cat');
+  const list = $('dexList');
+  list.classList.toggle('cats', dexTab === 'cat');
+  if (dexTab === 'end') {
+    list.innerHTML = ids.map(i => dex.includes(i)
+      ? `<div id="dx-${i}"${i === focus ? ' class="hit"' : ''}><b>${esc(ENDINGS[i].name)}</b>${esc(ENDINGS[i].text)}</div>`
+      : `<div class="lock"><b>？？？</b>提示：${esc(ENDINGS[i].hint)}</div>`).join('');
+  } else {
+    list.innerHTML = cats.map(c => {
+      const b = seen[c.id], tag = isHome(c) ? '找到家🎉' : c.status === 'shop' ? '店貓' : '';
+      return b != null
+        ? `<div>${tag ? `<span class="tag">${tag}</span>` : ''}<img loading="lazy" src="${c.img}" alt=""><b>${esc(catName(c))}</b>最佳 ${b.toFixed(1)} 秒</div>`
+        : `<div class="lock"><img loading="lazy" src="${c.img}" alt=""><b>？？？</b>還沒帶過</div>`;
+    }).join('');
+  }
+  $('dexModal').hidden = false;
+  if (focus) requestAnimationFrame(() => { const el = $('dx-' + focus); if (el) el.scrollIntoView({ block: 'center', behavior: REDUCE ? 'auto' : 'smooth' }); });
+  else list.parentElement.scrollTop = 0;
+}
+$('dexBtn').onclick = () => openDex(); $('dexBtn2').onclick = () => openDex();
+$('tabEnd').onclick = () => openDex('end'); $('tabCat').onclick = () => openDex('cat');
+$('dexClose').onclick = () => { $('dexModal').hidden = true; };
+addEventListener('keydown', e => { if (e.key === 'Escape') { $('dexModal').hidden = true; $('cardModal').hidden = true; } });
+
+/* ===== 開始前：先讀官網送養狀態、預載開始畫面的圖 ===== */
+// 本機測試用：網址加 ?reset 就清掉這台的 wheel- 存檔，回到第一次玩的樣子（正式網址不會生效）
+if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && params.has('reset')) {
+  try { Object.keys(localStorage).filter(k => k.startsWith(GAME + '-')).forEach(k => localStorage.removeItem(k)); } catch {}
+}
+show('titleScreen');
+$('startBtn').disabled = true; $('startBtn').textContent = '準備中…';
+loadGlobal();
+Promise.all([loadSite().then(useSite), loadImg($('heroA').src), loadImg($('heroB').src), loadImg($('coachImg').src), loadImg('img/wheel.webp?v=1219c')])
+  .then(() => { $('startBtn').disabled = false; $('startBtn').textContent = '開始健身'; drawTitle(); });
+
+// 測試用
+window.__wheel = { S, CFG, TYPES, ENDINGS, step, startRun, beginPlay, go, finish, pickEnding, makeCard, openDex, useSite, site: () => siteResult, lure(x, vx = 0) { S.lureX = x; S.lureVX = vx; S.touched = true; } };
+</script>
+</body>
+</html>
