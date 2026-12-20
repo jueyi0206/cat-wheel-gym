@@ -19,7 +19,7 @@ window.WHEEL_CATS = [
   {"id": "qiumei", "name": "秋妹", "coat": "tabby", "face": "l", "size": [400, 356], "status": "shop"},
   {"id": "corona", "name": "可樂娜", "coat": "calico", "face": "r", "size": [306, 336], "status": "adopted"},
   {"id": "cream", "name": "奶油", "coat": "white", "face": "r", "size": [294, 361], "status": "adopted"},
-  {"id": "panmao", "name": "胖毛", "coat": "tabby", "face": "l", "size": [289, 345]},
+  {"id": "panmao", "name": "胖毛", "coat": "tabby", "face": "l", "size": [289, 345], "status": "angel"},
   {"id": "pianpian", "name": "片片", "coat": "cow", "face": "r", "size": [289, 341]},
   {"id": "xiaoling", "name": "小玲", "coat": "tabby", "face": "r", "size": [400, 151]},
   {"id": "knight", "name": "小騎士", "coat": "tabby", "face": "l", "size": [400, 237]},
